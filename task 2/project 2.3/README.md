@@ -59,30 +59,27 @@ The theoretical storage requirements were calculated using the following formula
 
 **Original Storage:**
 
-\[
-S_{\text{original}} = 24 \times H \times W
-\]
+$$
+S_{original} = 24 \times H \times W
+$$
 
 **Compressed Storage:**
 
-\[
-S_{\text{compressed}} = (H \times W \times \log_2 K) + 24K
-\]
+$$
+S_{compressed} = HW\log_2(K) + 24K
+$$
 
 **Storage Savings:**
 
-\[
-\text{Savings (\%)} =
-\left(1-\frac{S_{\text{compressed}}}{S_{\text{original}}}\right)
-\times 100
-\]
+$$
+Savings(\%) = \left(1-\frac{S_{compressed}}{S_{original}}\right)\times 100
+$$
 
 Where:
-
-- \(H\) = Image height
-- \(W\) = Image width
-- \(K\) = Number of clusters
-- 24 = Number of bits required to represent one RGB pixel
+- H = Image height
+- W = Image width
+- K = Number of clusters
+- 24 = Bits required to represent one RGB pixel
 
 These calculations provide theoretical storage estimates and do not account for file headers or encoding overhead.
 
