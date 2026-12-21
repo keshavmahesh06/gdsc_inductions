@@ -54,33 +54,37 @@ The project was implemented using the following steps:
 - Observed how inertia decreases as the number of clusters increases.
 
 ### 5. Storage Analysis
-The theoretical storage requirements were calculated using the following formulas:
 
-Original storage:
+The theoretical storage requirements were calculated using the following formulas.
+
+**Original Storage:**
 
 \[
-S_{\text{original}} = 24HW
+S_{\text{original}} = 24 \times H \times W
 \]
 
-Compressed storage:
+**Compressed Storage:**
 
 \[
-S_{\text{compressed}} = HW\log_2(K)+24K
+S_{\text{compressed}} = (H \times W \times \log_2 K) + 24K
 \]
 
-Storage savings:
+**Storage Savings:**
 
 \[
-\text{Savings} =
-\left(1-\frac{S_{\text{compressed}}}{S_{\text{original}}}\right)\times100
+\text{Savings (\%)} =
+\left(1-\frac{S_{\text{compressed}}}{S_{\text{original}}}\right)
+\times 100
 \]
 
 Where:
-- H = Image height
-- W = Image width
-- K = Number of clusters
 
-The storage savings were calculated and plotted for all three images.
+- \(H\) = Image height
+- \(W\) = Image width
+- \(K\) = Number of clusters
+- 24 = Number of bits required to represent one RGB pixel
+
+These calculations provide theoretical storage estimates and do not account for file headers or encoding overhead.
 
 ## 4. Technologies Used
 
