@@ -105,6 +105,17 @@ class Value:
         out._backward = _backward
         return out
 
+    # Exponential
+    def exp(self):
+        out = Value( math.exp(self.data),(self,),"exp")
+
+        def _backward():
+            self.grad += out.data * out.grad
+
+        out._backward = _backward
+        return out
+
+
     # Reverse-mode automatic differentiation
     def backward(self):
         topo = []
